@@ -83,4 +83,3 @@ No interacted FE, propensity-score balancing, population-weight variants,
 multiple-way clustering, missing-data deletion, nonabsorbing treatment,
 automatic window selection, or large-data acceleration. Unknown options fail.
 The package is not a complete port of every author-package extension.
-

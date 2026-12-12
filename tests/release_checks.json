@@ -1,7 +1,8 @@
 {
   "tests": [
     "tests/validate.do",
-    "tests/singleton_cohorts.do"
+    "tests/singleton_cohorts.do",
+    "tests/prepared_inference.do"
   ],
   "cwd": "."
 }

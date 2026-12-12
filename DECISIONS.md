@@ -10,4 +10,3 @@
 - Supplied RI assignments only; standalone generation is explicitly unsupported.
 - Point-only fitting skips clustered inference.
 - Original project code MIT, copyright 2026 Matt Webb.
-

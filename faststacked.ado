@@ -301,7 +301,7 @@ program define _faststacked_point, rclass
         exit 498
     }
     if "`point'" == "" quietly regress `varlist' `rhs' `covariates' [aw=`q'], vce(cluster `cc')
-    else quietly regress `varlist' `rhs' `covariates' [aw=`q']
+    else quietly _faststacked_coefficients `varlist' `rhs' `covariates', weights(`q')
     tempname bb vv es estimate se p
     matrix `bb' = e(b)
     matrix `vv' = e(V)
@@ -344,4 +344,29 @@ program define _faststacked_point, rclass
     return local cohorts "`cohorts'"
     if "`covariates'" == "" return local target_label "trimmed aggregate ATT: equal mean over post event times"
     else return local target_label "regression-adjusted Q-weighted post-event contrast"
+end
+
+program define _faststacked_coefficients, eclass
+    version 16
+    syntax varlist(numeric min=2), WEIGHTS(varname numeric)
+    gettoken y x : varlist
+    tempname b V
+    mata: _faststacked_coef_only("`y'","`x'","`weights'","`b'","`V'")
+    matrix colnames `b'=`x' _cons
+    matrix colnames `V'=`x' _cons
+    matrix rownames `V'=`x' _cons
+    ereturn post `b' `V', obs(`=_N')
+end
+
+mata:
+void _faststacked_coef_only(string scalar yn,string scalar xn,string scalar wn,
+    string scalar bn,string scalar vn)
+{
+    real matrix X
+    real colvector w,y,b
+    X=st_data(.,tokens(xn)),J(st_nobs(),1,1)
+    w=sqrt(st_data(.,wn)); y=st_data(.,yn)
+    b=qrsolve(X:*w,y:*w)
+    st_matrix(bn,b'); st_matrix(vn,J(cols(X),cols(X),0))
+}
 end
