@@ -5,3 +5,6 @@ d License: MIT; see LICENSE and retained third-party notices
 d faststacked: corrective-weighted stacked DiD reference implementation
 f faststacked.ado
 f faststacked.sthlp
+f _faststacked_prepare.ado
+f _faststacked_cached.ado
+f faststacked_prepared.mata
